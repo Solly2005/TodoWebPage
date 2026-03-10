@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-left">
+            <h1>📋 To-Do List</h1>
+            <p class="subtitle">Organize your day, one task at a time.</p>
+        </div>
+        <div class="theme-switch-wrapper">
+            <span class="theme-icon">☀️</span>
+            <label class="theme-switch" for="themeToggle">
+                <input type="checkbox" id="themeToggle">
+                <span class="slider"></span>
+            </label>
+            <span class="theme-icon">🌙</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+
+        <!-- Input Area -->
+        <div class="input-bar">
+            <input type="text" id="taskInput" class="task-input" placeholder="What needs to be done?">
+            <select id="prioritySelect" class="priority-select">
+                <option value="low">🟢 Low</option>
+                <option value="medium" selected>🟡 Medium</option>
+                <option value="high">🔴 High</option>
+            </select>
+            <button id="addBtn" class="add-btn">Add</button>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+            <span class="task-count" id="taskCount">0 tasks</span>
+        </div>
+
+        <!-- Task List Container -->
+        <ul class="task-list" id="taskList">
+            <!-- Dynamically rendered by View -->
+        </ul>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <p>Built with ❤️ &mdash; Lab 4</p>
+    </footer>
+
+    <!-- MVC Scripts (order matters: Model → View → Controller) -->
+    <script src="model.js"></script>
+    <script src="view.js"></script>
+    <script src="controller.js"></script>
+
+</body>
+
+</html>
